@@ -1,0 +1,4 @@
+{
+  "checkpoint": "base_policy_checkpoints/diffusion_policy/best.pt",
+  "device": "cuda"
+}

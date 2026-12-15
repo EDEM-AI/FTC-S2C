@@ -1,0 +1,11 @@
+numpy==1.26.4
+torch==2.9.1
+torchvision==0.24.1
+matplotlib
+pillow
+diffusers==0.36.0
+einops==0.8.2
+huggingface-hub==0.36.2
+numcodecs==0.13.1
+robomimic==0.2.0
+zarr==2.18.3

@@ -1,0 +1,12 @@
+-r third_party/base_policy_requirements.txt
+-r serl_launcher/requirements.txt
+-e ./serl_launcher
+-e ./serl_robot_infra
+
+opencv-python==4.11.0.86
+pyrealsense2==2.59.1.11053
+pyserial==3.5
+pyspacemouse==1.1.4
+easyhid==0.0.10
+scikit-learn==1.7.2
+seaborn==0.13.2

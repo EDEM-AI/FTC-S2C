@@ -1,0 +1,18 @@
+{
+  "camera_names": ["wrist_1", "wrist_2"],
+  "state_dim": 19,
+  "action_dim": 7,
+  "chunk_size": 10,
+  "kl_weight": 1.0,
+  "hidden_dim": 512,
+  "dim_feedforward": 3200,
+  "enc_layers": 4,
+  "dec_layers": 1,
+  "nheads": 8,
+  "dropout": 0.1,
+  "pre_norm": true,
+  "backbone": "resnet18",
+  "pretrained": true,
+  "lr": 0.00001,
+  "lr_backbone": 0.00001
+}

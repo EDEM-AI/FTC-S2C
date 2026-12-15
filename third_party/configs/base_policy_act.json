@@ -1,0 +1,4 @@
+{
+  "checkpoint": "base_policy_checkpoints/act/best.pt",
+  "device": "cuda"
+}
