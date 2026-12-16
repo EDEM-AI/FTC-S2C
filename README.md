@@ -7,47 +7,35 @@ This repository contains code for both papers:
 
 The code builds on HIL-SERL to train contact-rich manipulation policies on real robots. The Agile workflow uses a fixed RealSense D435 and MolmoPoint for active perception. A local ACT or Diffusion Policy (DP) provides reference actions, and a residual policy learns corrections from demonstrations and online experience.
 
-**Have demonstrations already?** [Install the offline dependencies](#installation), then go straight to [base policy training](#base-policy-training). Training ACT or DP does not require a robot, a camera, a VLM server, or a running RL learner.
+**Have demonstrations already?** [Install FTC](#installation), then go straight to [base policy training](#base-policy-training). Training ACT or DP does not require a robot, a camera, a VLM server, or a running RL learner.
 
 > [!CAUTION]
 > The actor, evaluation, data collection, and several scripts in `test/` control real hardware. Agile initialization can release the brakes on **both arms**, even when `--robot_name` selects one. Verify both workspaces, the emergency stop, TCP, payload, reset poses, and motion limits before running these commands. Do not run `pytest test/` as a software test suite.
 
 ## Installation
 
-Use Python 3.10 on Linux for training and robot control. For the VLM server alone, skip to [D435 localization](#d435-localization). Start in the repository root. In each new terminal, activate `ftc` and repeat the two `export` commands from that directory so the scripts use this checkout's packages and Agile adapters.
+Use one Python 3.10 environment for ACT/DP, the RL actor and learner, and the MolmoPoint server. On each Linux host, run these commands once from the repository root. Git is required for AgentLace.
 
 ```bash
 conda create -n ftc python=3.10 -y
 conda activate ftc
-export FTC_ROOT="$PWD"
-export PYTHONPATH="$FTC_ROOT/serl_launcher:$FTC_ROOT/serl_robot_infra:$FTC_ROOT/test:$FTC_ROOT${PYTHONPATH:+:$PYTHONPATH}"
-python -m pip install --upgrade pip setuptools wheel
+python -m pip install -r requirements.txt
 ```
 
-Choose the installation that matches the machine:
-
-| Use case | Command from the repository root |
-| --- | --- |
-| Offline ACT/DP training, inference, and lighting augmentation | `python -m pip install -r third_party/base_policy_requirements.txt` |
-| Robot actor or RL learner, including ACT/DP | `python -m pip install -r requirements.txt` |
-| MolmoPoint GPU server | Use a **separate environment** as described in [D435 localization](#d435-localization) |
-
-The full installation includes both local SERL packages in editable mode. It requires Git for AgentLace and the system HIDAPI library for the SpaceMouse backend (`libhidapi-hidraw0` on Ubuntu). The old `requirement.txt` filename forwards to [requirements.txt](./requirements.txt). The training stack pins NumPy 1.26.4, JAX 0.5.3, PyTorch 2.9.1, and torchvision 0.24.1. Install the matching PyTorch wheels for your platform if you need a specific CUDA or CPU build.
+In each terminal, activate `ftc` and set these paths from the repository root so Python uses this checkout and its robot adapters:
 
 ```bash
-# Optional: CUDA 12 support for the JAX learner or actor
-python -m pip install 'jax[cuda12]==0.5.3'
-
-# Optional: run the demonstration-labeling notebook locally
-python -m pip install jupyterlab ipykernel
-
-# Optional: YOLOE background replacement, not needed for lighting alone
-python -m pip install 'ultralytics==8.4.36' 'opencv-python==4.11.0.86'
-
-python -m pip check
+export FTC_ROOT="$PWD"
+export PYTHONPATH="$FTC_ROOT/serl_launcher:$FTC_ROOT/serl_robot_infra:$FTC_ROOT/test:$FTC_ROOT${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
-The Python requirements do not install robot firmware, ROS controllers, model weights, or camera calibration. Use only trusted pickle files, checkpoints, model code, and network peers.
+**Optional:** For offline ACT/DP only, replace the install command with `python -m pip install -r third_party/base_policy_requirements.txt`. For other features, install only what you need:
+
+- JAX on CUDA 12: `python -m pip install 'jax[cuda12]==0.5.3'`
+- Local labeling notebook: `python -m pip install jupyterlab ipykernel`
+- YOLOE background replacement: `python -m pip install 'ultralytics==8.4.36' 'opencv-python==4.11.0.86'`
+
+SpaceMouse users need the system HIDAPI library (`libhidapi-hidraw0` on Ubuntu). Robot firmware, ROS controllers, model weights, and camera calibration are not included. Use only trusted pickle files, checkpoints, model code, and network peers.
 
 ## Tasks and hardware
 
@@ -189,12 +177,10 @@ cd "$FTC_ROOT"
 python d435_capture_once.py --serial=YOUR_D435_SERIAL
 ```
 
-**VLM server.** On the GPU host, set `checkpoint_dir` in [VLM_server.py](./VLM_server.py) to a local `allenai/MolmoPoint-8B` snapshot. The server loads the model on GPU 0 in BF16, runs code from the checkpoint, and exchanges pickled messages on port `1111`. Use a trusted model and a private network. From the repository root, create a separate environment:
+**VLM server.** On the GPU host, use the same [FTC installation](#installation) and set `checkpoint_dir` in [VLM_server.py](./VLM_server.py) to a local `allenai/MolmoPoint-8B` snapshot. The server loads the model on GPU 0 in BF16, runs code from the checkpoint, and exchanges pickled messages on port `1111`. Use a trusted model and a private network.
 
 ```bash
-conda create -n ftc-vlm python=3.11 -y
-conda activate ftc-vlm
-python -m pip install -r requirements-vlm.txt
+cd "$FTC_ROOT"
 python VLM_server.py
 ```
 
