@@ -35,7 +35,6 @@ Choose the installation that matches the machine:
 The full installation includes both local SERL packages in editable mode. It requires Git for AgentLace and the system HIDAPI library for the SpaceMouse backend (`libhidapi-hidraw0` on Ubuntu). The old `requirement.txt` filename forwards to [requirements.txt](./requirements.txt). The training stack pins NumPy 1.26.4, JAX 0.5.3, PyTorch 2.9.1, and torchvision 0.24.1. Install the matching PyTorch wheels for your platform if you need a specific CUDA or CPU build.
 
 ```bash
-# Optional: CUDA 12 support for the JAX learner or actor
 python -m pip install 'jax[cuda12]==0.5.3'
 
 # Optional: run the demonstration-labeling notebook locally
@@ -293,3 +292,36 @@ These are separate experiments, not additional base policies for the Agile resid
 ## Credits and licenses
 
 FTC builds on [HIL-SERL](https://github.com/rail-berkeley/hil-serl)/SERL, JAXRL, and AgentLace. The local base policy implementations are adapted from [ACT](./third_party/act/LICENSE) and [Diffusion Policy](./third_party/diffusion_policy/LICENSE). Additional experiments use [YOLOE](https://docs.ultralytics.com/models/yoloe) and [MolmoPoint](https://huggingface.co/allenai/MolmoPoint-8B). See the [project license](./LICENSE) and the respective third-party licenses.
+
+## Citation
+
+If you use FTC or S2C in your research, please cite the corresponding paper.
+
+
+```bibtex
+@inproceedings{pmlr-v306-qiao26f,
+  title     = {{Focus-Then-Contact}: Speeding Up Robotic Contact-Rich Task Learning
+               with Affordance-Guided Real-World Residual Reinforcement Learning},
+  author    = {Qiao, Guanren and Ouyang, Ruixiang and Xu, Sheng and Jin, Ruixing and
+               Deng, Yueci and Tai, Yunxin and Jia, Kui and Liu, Guiliang},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {101324--101343},
+  publisher = {PMLR},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/qiao26f.html}
+}
+```
+
+
+```bibtex
+@inproceedings{qiao2026semanticstocontact,
+  title     = {{Semantics-to-Contact}: A Stagewise Framework for Robust Contact-Rich Manipulation},
+  author    = {Qiao, Guanren and Ouyang, Ruixiang and Xu, Sheng and Deng, Yueci and
+               Tai, Yunxin and Jia, Kui and Liu, Guiliang},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2611.07532}
+}
+```
