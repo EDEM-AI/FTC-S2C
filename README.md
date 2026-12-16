@@ -1,29 +1,16 @@
-# FTC: Focus-Then-Contact
+# FTC & S2C: Contact-Rich Robotic Manipulation
 
-**Speeding Up Contact-Rich Task Learning with Affordance-Guided Real-World Residual Reinforcement Learning**
+This repository contains code for both papers:
 
-FTC builds on HIL-SERL to train contact-rich manipulation policies on real robots. The Agile workflow combines a fixed RealSense D435 for initial positioning, a local ACT or Diffusion Policy (DP) for reference actions, and a residual policy that learns corrections from demonstrations and online experience.
+- **FTC (ICML 2026)** — [Focus-Then-Contact: Speeding Up Robotic Contact-Rich Task Learning with Affordance-Guided Real-World Residual Reinforcement Learning](https://proceedings.mlr.press/v306/qiao26f.html)
+- **S2C (NeurIPS 2026)** — [Semantics-to-Contact: A Stagewise Framework for Robust Contact-Rich Manipulation](https://arxiv.org/abs/2611.07532)
+
+The code builds on HIL-SERL to train contact-rich manipulation policies on real robots. The Agile workflow uses a fixed RealSense D435 and MolmoPoint for active perception. A local ACT or Diffusion Policy (DP) provides reference actions, and a residual policy learns corrections from demonstrations and online experience.
 
 **Have demonstrations already?** [Install the offline dependencies](#installation), then go straight to [base policy training](#base-policy-training). Training ACT or DP does not require a robot, a camera, a VLM server, or a running RL learner.
 
 > [!CAUTION]
 > The actor, evaluation, data collection, and several scripts in `test/` control real hardware. Agile initialization can release the brakes on **both arms**, even when `--robot_name` selects one. Verify both workspaces, the emergency stop, TCP, payload, reset poses, and motion limits before running these commands. Do not run `pytest test/` as a software test suite.
-
-## How FTC works
-
-```text
-Once per episode:
-  Fixed D435 color + prompt -> MolmoPoint -> pixel
-  Pixel + aligned depth + hand-eye calibration -> approach pose
-
-At each control step:
-  Wrist RGB + robot state -> ACT or DP -> base action
-  Observation + base action -> residual policy -> correction
-  Base action + scaled correction -> robot or human override -> replay
-  Online replay + demonstrations -> learner -> updated residual policy
-```
-
-The actor runs the robot, base policy, and residual policy. The learner updates the residual networks and publishes parameters through AgentLace. Only the residual actor needs the base policy checkpoint and the fixed D435. The two wrist cameras provide the policy images; the fixed D435 is not a third policy input.
 
 ## Installation
 
