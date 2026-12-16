@@ -64,6 +64,8 @@ The Python requirements do not install robot firmware, ROS controllers, model we
 
 ## Tasks and hardware
 
+**Using a different robot?** Follow the [new robot integration guide](./docs/adding-a-robot.md) to adapt the controller, register a task, and check the policy inputs offline. `--robot_name` selects an Agile arm, not a different robot driver.
+
 Select a task with `--exp_name`. The [task registry](./examples/experiments/mappings.py) maps each name to a `TrainConfig`. These four Agile tasks use `residual-single-arm-fixed-gripper`:
 
 | Task | Default base policy | `RESIDUAL_COEF` | Configuration |
@@ -312,4 +314,4 @@ These are separate experiments, not additional base policies for the Agile resid
 
 ## Credits and licenses
 
-FTC builds on HIL-SERL/SERL, JAXRL, and AgentLace. The local base policy implementations are adapted from [ACT](./third_party/act/LICENSE) and [Diffusion Policy](./third_party/diffusion_policy/LICENSE). Additional experiments use Octo, VIP, MobileCLIP, YOLOE, MolmoPoint, and IGEV Stereo. See the [project license](./LICENSE) and the respective third-party licenses.
+FTC builds on [HIL-SERL](https://github.com/rail-berkeley/hil-serl)/SERL, JAXRL, and AgentLace. The local base policy implementations are adapted from [ACT](./third_party/act/LICENSE) and [Diffusion Policy](./third_party/diffusion_policy/LICENSE). Additional experiments use [YOLOE](https://docs.ultralytics.com/models/yoloe) and [MolmoPoint](https://huggingface.co/allenai/MolmoPoint-8B). See the [project license](./LICENSE) and the respective third-party licenses.
