@@ -1,4 +1,4 @@
-# FTC & S2C: Contact-Rich Robotic Manipulation
+# FTC & S2C: Real-World Reinforcement Learning
 
 This repository contains code for both papers:
 
