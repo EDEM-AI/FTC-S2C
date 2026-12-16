@@ -5,7 +5,7 @@ This repository contains code for both papers:
 - **FTC (ICML 2026)** — [Focus-Then-Contact: Speeding Up Robotic Contact-Rich Task Learning with Affordance-Guided Real-World Residual Reinforcement Learning](https://proceedings.mlr.press/v306/qiao26f.html)
 - **S2C (NeurIPS 2026)** — [Semantics-to-Contact: A Stagewise Framework for Robust Contact-Rich Manipulation](https://arxiv.org/abs/2611.07532)
 
-The code builds on HIL-SERL to train contact-rich manipulation policies on real robots. The Agile workflow combines a fixed RealSense D435 for initial positioning, a local ACT or Diffusion Policy (DP) for reference actions, and a residual policy that learns corrections from demonstrations and online experience.
+The code builds on HIL-SERL to train contact-rich manipulation policies on real robots. The Agile workflow uses a fixed RealSense D435 and MolmoPoint for active perception. A local ACT or Diffusion Policy (DP) provides reference actions, and a residual policy learns corrections from demonstrations and online experience.
 
 **Have demonstrations already?** [Install the offline dependencies](#installation), then go straight to [base policy training](#base-policy-training). Training ACT or DP does not require a robot, a camera, a VLM server, or a running RL learner.
 
